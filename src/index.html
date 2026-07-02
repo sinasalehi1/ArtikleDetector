@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>DerDieDas</title>
+    <script>
+      // Apply saved theme before first paint to avoid flash.
+      if (localStorage.getItem("theme") === "dark")
+        document.documentElement.classList.add("preload-dark");
+    </script>
+  </head>
+  <body>
+    <div class="note">
+      <div class="bar">
+        <span class="title">der·die·das</span>
+        <div class="bar-btns">
+          <button id="theme" class="btn" title="Theme">🌙</button>
+          <button id="pin" class="btn" title="Pin on top">📌</button>
+          <button id="close" class="btn" title="Hide">✕</button>
+        </div>
+      </div>
+
+      <div class="body">
+        <input
+          id="word"
+          type="text"
+          placeholder="Nomen tippen…"
+          autocomplete="off"
+          autofocus
+          spellcheck="false"
+        />
+
+        <div id="result" class="result"></div>
+        <div id="hint" class="hint"></div>
+        <ul id="suggest" class="suggest"></ul>
+      </div>
+      <div class="peel"></div>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

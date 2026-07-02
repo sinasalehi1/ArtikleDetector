@@ -1,0 +1,26 @@
+{
+  "name": "derdiedas-sticky-note",
+  "version": "1.0.0",
+  "description": "Instant German article (der/die/das) sticky note",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.sina.derdiedas",
+    "productName": "DerDieDas",
+    "files": ["main.js", "preload.js", "lookup.js", "src/**/*"],
+    "extraResources": ["data/german-nouns.csv", "data/german-verbs.csv"],
+    "win": {
+      "target": ["portable", "nsis"],
+      "icon": "src/icon.ico"
+    }
+  }
+}
